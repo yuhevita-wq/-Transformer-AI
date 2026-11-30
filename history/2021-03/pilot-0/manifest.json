@@ -1,0 +1,30 @@
+{
+  "month": "2021-03",
+  "limit": 5,
+  "offset": 0,
+  "status": "partition_collected",
+  "errors": [],
+  "excluded_girls": [
+    "2220210228020001",
+    "2220210228020002"
+  ],
+  "index_columns": [
+    "race_id",
+    "race_date",
+    "odds_page_url",
+    "daily_index_url"
+  ],
+  "index_races": 2143,
+  "attempted_ids": [
+    "2220210228020001",
+    "2220210228020002",
+    "2220210228020003",
+    "2220210228020004",
+    "2220210228020005"
+  ],
+  "racecards": 3,
+  "entry_rows": 20,
+  "full_result_races": 3,
+  "result_rows": 20,
+  "note": "No H, earned points, official ID or historical lineup completeness claimed. Archived historical page is not independently pre-start timestamp verified."
+}
