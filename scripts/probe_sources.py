@@ -71,7 +71,9 @@ def main():
                     if "概定番組" in label or "競走得点" in label:
                         rows.append({"label":label,"url":urljoin(url,link["href"])})
                 report["score_indexes"].append({"year":y,"url":url,"links":rows})
-            except AccessDenied: raise
+            except AccessDenied as e:
+                report["errors"].append({"url":url,"error":str(e)})
+                break  # no further automated requests to the restricted host
             except Exception as e: report["errors"].append({"url":url,"error":str(e)})
         # Probe detail pages, starting with an independently verified 2021 example.
         seeds=[]
