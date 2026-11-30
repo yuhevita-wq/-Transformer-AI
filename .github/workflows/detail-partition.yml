@@ -1,0 +1,48 @@
+name: Collect detail partition
+on:
+  push:
+    paths:
+      - '.github/workflows/detail-partition.yml'
+      - 'scripts/collect_detail_partition.py'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month YYYY-MM (2021–2022)"
+        required: true
+        default: "2021-03"
+      limit:
+        description: "Race count (1–100)"
+        required: true
+        default: "5"
+      offset:
+        description: "Starting offset"
+        required: true
+        default: "0"
+permissions:
+  contents: read
+concurrency:
+  group: history-detail-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4 lxml
+      - run: python -m py_compile scripts/collect_detail_partition.py
+      - name: Collect one partition
+        env:
+          MONTH: ${{ inputs.month || '2021-03' }}
+          LIMIT: ${{ inputs.limit || '5' }}
+          OFFSET: ${{ inputs.offset || '0' }}
+        run: python -u scripts/collect_detail_partition.py --month "$MONTH" --limit "$LIMIT" --offset "$OFFSET"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-detail-${{ inputs.month || '2021-03' }}-${{ inputs.offset || '0' }}
+          path: output/
+          if-no-files-found: warn
