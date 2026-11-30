@@ -1,0 +1,41 @@
+name: Missing data source pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/collect.yml'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month YYYYMM'
+        default: '202101'
+        required: true
+      limit:
+        description: 'Maximum race details (1–100)'
+        default: '3'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: data-source-pilot
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4
+      - name: Verify source and collect sample
+        env:
+          MONTH: ${{ inputs.month || '202101' }}
+          LIMIT: ${{ inputs.limit || '3' }}
+        run: python scripts/probe_sources.py --month "$MONTH" --limit "$LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-probe
+          path: output/
+          if-no-files-found: warn
