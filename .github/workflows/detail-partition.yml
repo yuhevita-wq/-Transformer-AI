@@ -13,11 +13,11 @@ on:
       limit:
         description: "Race count (1–100)"
         required: true
-        default: "5"
+        default: "100"
       offset:
         description: "Starting offset"
         required: true
-        default: "0"
+        default: "5"
 permissions:
   contents: read
 concurrency:
@@ -37,12 +37,12 @@ jobs:
       - name: Collect one partition
         env:
           MONTH: ${{ inputs.month || '2021-03' }}
-          LIMIT: ${{ inputs.limit || '5' }}
-          OFFSET: ${{ inputs.offset || '0' }}
+          LIMIT: ${{ inputs.limit || '100' }}
+          OFFSET: ${{ inputs.offset || '5' }}
         run: python -u scripts/collect_detail_partition.py --month "$MONTH" --limit "$LIMIT" --offset "$OFFSET"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: historical-detail-${{ inputs.month || '2021-03' }}-${{ inputs.offset || '0' }}
+          name: historical-detail-${{ inputs.month || '2021-03' }}-${{ inputs.offset || '5' }}
           path: output/
           if-no-files-found: warn
