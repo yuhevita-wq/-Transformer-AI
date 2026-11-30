@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/collect.yml'
+      - 'scripts/probe_sources.py'
   workflow_dispatch:
     inputs:
       month:
