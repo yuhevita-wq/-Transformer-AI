@@ -1,0 +1,32 @@
+name: Recover saved history by year and month
+on:
+  push:
+    paths:
+      - '.github/workflows/recover-history.yml'
+      - 'scripts/recover_saved_history.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        year: [2021, 2022]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile check
+        run: python -m py_compile scripts/recover_saved_history.py
+      - name: Extract and partition existing archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u scripts/recover_saved_history.py --year ${{ matrix.year }} --output output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-history-${{ matrix.year }}
+          path: output/
+          if-no-files-found: warn
