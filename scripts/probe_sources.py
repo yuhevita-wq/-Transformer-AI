@@ -19,10 +19,14 @@ def get(url):
     host = "{0.scheme}://{0.netloc}".format(urlsplit(url))
     if host not in ROBOTS:
         r = SESSION.get(host+"/robots.txt",timeout=30)
-        if r.status_code != 200:
-            raise AccessDenied(f"robots not verified: {host} ({r.status_code})")
         rp = urllib.robotparser.RobotFileParser()
-        rp.parse(r.text.splitlines())
+        if r.status_code in (404,410):
+            # RFC 9309: absent robots.txt is not an explicit Disallow.
+            rp.parse(["User-agent: *", "Disallow:"])
+        elif r.status_code == 200:
+            rp.parse(r.text.splitlines())
+        else:
+            raise AccessDenied(f"robots not verified: {host} ({r.status_code})")
         ROBOTS[host]=rp
     rp=ROBOTS[host]
     if not rp.can_fetch(AGENT,url):
@@ -78,7 +82,7 @@ def main():
         # Probe detail pages, starting with an independently verified 2021 example.
         seeds=[]
         if a.month=="202101":
-            seeds=[BASE+"/kaisai/race/result/202101/22/20210101/20210103"]
+            seeds=[BASE+"/kaisai/race/result/202101/36/20210108/20210110", BASE+"/kaisai/race/result/202101/75/20210121/20210124"]
         else:
             cal=BASE+"/kaisai/"+a.month+"01"
             series=[x for x in links(get(cal),cal) if re.fullmatch(BASE+r"/kaisai/race/\d{6}/\d{2}/\d{8}/?",x)]
@@ -87,6 +91,8 @@ def main():
                 if len(seeds)>=a.limit: break
         for day in sorted(set(seeds)):
             detail_urls=[x for x in links(get(day),day) if re.fullmatch(BASE+r"/kaisai/race/result/detail/\d{6}/\d{2}/\d{8}/\d{8}/\d+/?",x)]
+            if a.month=="202101" and day.endswith("/20210124"):
+                detail_urls=sorted(set(detail_urls+[BASE+"/kaisai/race/result/detail/202101/75/20210121/20210124/11"]))
             for url in detail_urls:
                 if len(report["details"])>=a.limit: break
                 try:
@@ -94,7 +100,7 @@ def main():
                     ts=tables(s)
                     # Only record field presence and rows from race result tables.
                     candidates=[t for t in ts if any("H/B" in "".join(r).replace(" ","") or "S/J" in "".join(r).replace(" ","") for r in t["rows"])]
-                    report["details"].append({"url":url,"table_count":len(ts),"marker_tables":len(candidates),"status":"candidate" if candidates else "missing","tables":candidates})
+                    report["details"].append({"url":url,"table_count":len(ts),"marker_tables":len(candidates),"status":"candidate" if candidates else "missing","marker_headers":[r for t in candidates for r in t["rows"] if "H/B" in "".join(r).replace(" ","") or "S/J" in "".join(r).replace(" ","")],"marker_values":[cell for t in candidates for row in t["rows"] for cell in row if re.fullmatch(r"[SJHB]{1,4}",cell)]})
                 except AccessDenied: raise
                 except Exception as e: report["errors"].append({"url":url,"error":str(e)})
             if len(report["details"])>=a.limit: break
