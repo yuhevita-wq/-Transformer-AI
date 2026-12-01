@@ -100,7 +100,7 @@ def main():
     try:cards,res=c.parsers();client=c.Client()
     except c.Blocked as e:
         state["status"]="halted";state["halt_reason"]=str(e);persist(state,"Halt collection on source access restriction");raise
-    deadline=time.monotonic()+150*60
+    deadline=time.monotonic()+300*60
     for month in MONTHS:
         if time.monotonic()>deadline:break
         idx=candidates(month)

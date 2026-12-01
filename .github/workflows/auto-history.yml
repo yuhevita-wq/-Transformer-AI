@@ -5,19 +5,17 @@ on:
     paths:
       - '.github/workflows/auto-history.yml'
       - 'scripts/auto_history.py'
-  schedule:
-    - cron: '17 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency:
   group: history-detail-collector
   cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 210
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -60,6 +58,18 @@ jobs:
         run: |
           if test -f store/history/state.json; then
             python -c 'import json; s=json.load(open("store/history/state.json")); print("State:",s["status"]); print("Completed:",sum(len(m["completed"]) for m in s["months"].values())); print("Excluded:",sum(len(m["excluded"]) for m in s["months"].values())); print("Unresolved:",sum(len(m["failed"]) for m in s["months"].values()))' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Immediately start next collection run if unfinished
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status="$(python -c 'import json; print(json.load(open("store/history/state.json"))["status"])')"
+          if [ "$status" = active ]; then
+            gh workflow run auto-history.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "Continuation dispatched after saved checkpoint."
+          else
+            echo "No continuation: $status"
           fi
       - uses: actions/upload-artifact@v4
         if: failure()
