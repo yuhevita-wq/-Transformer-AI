@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/auto-history.yml'
+      - '.github/workflows/history-watchdog.yml'
       - 'scripts/auto_history.py'
   workflow_dispatch:
 permissions:

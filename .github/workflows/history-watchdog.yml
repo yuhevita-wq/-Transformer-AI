@@ -1,0 +1,54 @@
+name: Historical collection recovery watchdog
+on:
+  workflow_run:
+    workflows: ["Automatic historical collection 2021-2022"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: history-recovery-watchdog
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'timed_out'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: collection-data
+          persist-credentials: false
+      - name: Resume interrupted unfinished collection without duplicate runners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f history/state.json ]; then
+            echo "No persisted checkpoint; manual diagnosis required."
+            exit 0
+          fi
+          status="$(python -c 'import json; print(json.load(open("history/state.json"))["status"])')"
+          if [ "$status" != active ]; then
+            echo "Not resuming terminal or blocked state: $status"
+            exit 0
+          fi
+          runs="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow auto-history.yml --branch main --limit 20 --json status,conclusion,databaseId)"
+          if jq -e 'any(.[]; .status != "completed")' <<< "$runs" >/dev/null; then
+            echo "Collector already running or queued."
+            exit 0
+          fi
+          last="$(jq -r '.[0].conclusion // "none"' <<< "$runs")"
+          case "$last" in
+            cancelled|timed_out|success)
+              gh workflow run auto-history.yml --repo "$GITHUB_REPOSITORY" --ref main
+              echo "Dispatched continuation from last persisted checkpoint."
+              ;;
+            *)
+              echo "Last conclusion is $last; refusing automatic retries of unexplained failures."
+              ;;
+          esac
