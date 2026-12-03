@@ -1,7 +1,7 @@
 {
   "status": "active",
   "source": "https://raw.githubusercontent.com/yuhevita-wq/keirin-market-analysis-/4b9b1eac6b04083ea47b6d27e0c154eadbe97917/",
-  "sequence": 399,
+  "sequence": 400,
   "months": {
     "2021-03": {
       "completed": [
@@ -39017,39 +39017,39 @@
       ],
       "failed": {
         "5420220625020101": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020102": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020103": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020104": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020105": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020106": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020107": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020108": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "5420220625020109": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         }
       },
