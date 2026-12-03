@@ -1,0 +1,36 @@
+{
+  "month": "2022-08",
+  "source": "https://raw.githubusercontent.com/yuhevita-wq/keirin-market-analysis-/4b9b1eac6b04083ea47b6d27e0c154eadbe97917/",
+  "attempted_ids": [
+    "2620220809050101",
+    "2620220809050102",
+    "2620220809050103",
+    "2620220809050104",
+    "2620220809050105",
+    "2620220809050106",
+    "2620220809050107",
+    "2620220809050108",
+    "2620220809050109",
+    "2620220809050110",
+    "2620220809050111"
+  ],
+  "completed_ids": [],
+  "excluded_girls": [],
+  "errors": {
+    "2620220809050101": "race identity mismatch",
+    "2620220809050102": "race identity mismatch",
+    "2620220809050103": "race identity mismatch",
+    "2620220809050104": "race identity mismatch",
+    "2620220809050105": "race identity mismatch",
+    "2620220809050106": "race identity mismatch",
+    "2620220809050107": "race identity mismatch",
+    "2620220809050108": "race identity mismatch",
+    "2620220809050109": "race identity mismatch",
+    "2620220809050110": "race identity mismatch",
+    "2620220809050111": "race identity mismatch"
+  },
+  "blocked": null,
+  "racecards": 0,
+  "entry_rows": 0,
+  "result_rows": 0
+}

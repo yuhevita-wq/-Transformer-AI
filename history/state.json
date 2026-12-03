@@ -1,7 +1,7 @@
 {
   "status": "active",
   "source": "https://raw.githubusercontent.com/yuhevita-wq/keirin-market-analysis-/4b9b1eac6b04083ea47b6d27e0c154eadbe97917/",
-  "sequence": 447,
+  "sequence": 448,
   "months": {
     "2021-03": {
       "completed": [
@@ -43562,47 +43562,47 @@
       ],
       "failed": {
         "2620220809050101": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050102": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050103": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050104": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050105": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050106": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050107": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050108": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050109": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050110": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         },
         "2620220809050111": {
-          "attempts": 1,
+          "attempts": 2,
           "error": "race identity mismatch"
         }
       },
