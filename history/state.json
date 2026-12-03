@@ -1,7 +1,7 @@
 {
   "status": "active",
   "source": "https://raw.githubusercontent.com/yuhevita-wq/keirin-market-analysis-/4b9b1eac6b04083ea47b6d27e0c154eadbe97917/",
-  "sequence": 423,
+  "sequence": 424,
   "months": {
     "2021-03": {
       "completed": [
@@ -39568,6 +39568,7 @@
         "2420220731010005",
         "2420220731010006",
         "2420220731010007",
+        "2420220731010008",
         "2420220731010009",
         "2520220713010001",
         "2520220713010002",
@@ -41297,12 +41298,7 @@
         "8120220728030001",
         "8120220728030008"
       ],
-      "failed": {
-        "2420220731010008": {
-          "attempts": 1,
-          "error": "HTTP 503 https://keirin.kdreams.jp/utsunomiya/racedetail/2420220731010008/?pageType=odds"
-        }
-      },
+      "failed": {},
       "index_count": 2238
     }
   }
