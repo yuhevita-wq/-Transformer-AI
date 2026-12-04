@@ -1,7 +1,7 @@
 {
   "status": "active",
   "source": "https://raw.githubusercontent.com/yuhevita-wq/keirin-market-analysis-/4b9b1eac6b04083ea47b6d27e0c154eadbe97917/",
-  "sequence": 540,
+  "sequence": 541,
   "months": {
     "2021-03": {
       "completed": [
@@ -52290,6 +52290,7 @@
         "8120221229010006",
         "8120221229010007",
         "8120221229010008",
+        "8120221229010009",
         "8120221229010010",
         "8120221229010011",
         "8120221229010012",
@@ -52678,12 +52679,7 @@
         "8620221221030005",
         "8620221221030007"
       ],
-      "failed": {
-        "8120221229010009": {
-          "attempts": 1,
-          "error": "HTTP 503 https://keirin.kdreams.jp/kokura/racedetail/8120221229010009/?pageType=odds"
-        }
-      },
+      "failed": {},
       "index_count": 2252
     }
   }
