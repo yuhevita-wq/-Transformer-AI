@@ -1,0 +1,41 @@
+name: Audit Transformer paper feature coverage
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paper-feature-audit.yml'
+      - 'scripts/audit_paper_features.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SOURCE_SHA: 7bf0b226ea47388adc46bfdcc040b89928ad047c
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: collection-data
+          path: store
+      - name: Index existing source repository without downloading unrelated blobs
+        run: |
+          git init source-index
+          git -C source-index remote add origin https://github.com/yuhevita-wq/keirin-market-analysis-.git
+          git -C source-index fetch --depth=1 --filter=blob:none origin "$SOURCE_SHA"
+          git -C source-index ls-tree -r --name-only "$SOURCE_SHA" data > source-index-files.txt
+          wc -l source-index-files.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/audit_paper_features.py
+      - run: python -u scripts/audit_paper_features.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transformer-paper-feature-audit
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 90
